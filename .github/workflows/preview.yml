@@ -1,0 +1,17 @@
+name: Preview
+on:
+  pull_request:
+    branches: [ main ]
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build API & Web (placeholder)
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile=false
+          pnpm --filter @app/api build || true
+          pnpm --filter @app/web build || true
+      - name: Echo preview URL
+        run: echo "Preview would be deployed by your platform (Netlify/Vercel/K8s)."

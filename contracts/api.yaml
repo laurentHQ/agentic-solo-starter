@@ -1,0 +1,40 @@
+openapi: 3.0.0
+info:
+  title: Solo Starter API
+  version: 0.1.0
+paths:
+  /health:
+    get:
+      summary: Liveness probe
+      responses:
+        '200':
+          description: OK
+  /auth/otp/request:
+    post:
+      summary: Request OTP for login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email: { type: string, format: email }
+      responses:
+        '200':
+          description: OTP Requested
+  /auth/otp/verify:
+    post:
+      summary: Verify OTP and issue token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email: { type: string, format: email }
+                code: { type: string }
+      responses:
+        '200':
+          description: Token issued

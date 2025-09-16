@@ -1,0 +1,16 @@
+# dependencies
+node_modules/
+.pnp.*
+# builds
+dist/
+build/
+.next/
+coverage/
+# env
+.env*
+# editors
+.vscode/
+.idea/
+# mac/win
+.DS_Store
+Thumbs.db

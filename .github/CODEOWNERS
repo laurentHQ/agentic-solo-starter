@@ -1,0 +1,5 @@
+/contracts/      @your-handle
+/apps/api/       @your-handle
+/apps/web/       @your-handle
+/packages/**     @your-handle
+*               @your-handle
